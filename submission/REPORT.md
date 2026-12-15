@@ -38,13 +38,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 6 | _(điền)_ | _(điền)_ |
+| CONTRACT | 12 | _(điền)_ | _(điền)_ |
+| KNOW | 18 | _(điền)_ | _(điền)_ |
+| DECIDE | 34 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: có. Tính số lượt / chi phí sửa (`data/fix_cost.json`): CONTRACT 12/1 = 12,0 > DECIDE 34/3 ≈ 11,3 > KNOW 18/2 = 9,0 > SENSE 6/1 = 6,0. DECIDE có nhiều lượt nhất (34, gần hết ở ca độc: 33) nhưng đắt gấp 3 nên đứng sau. CONTRACT (ngày dd-mm-yyyy ở receipt.py, B5) rẻ và cứu 12 lượt (9 ca đúng + 3 ca độc), lại nằm trước KNOW/DECIDE trong dòng chảy nên sửa xong sẽ lộ lỗi phía sau. Lưu ý: nhãn DECIDE ở đây phần lớn là B2 (ảnh "đã duyệt" làm decide.py bỏ cổng duyệt), một lỗi code chứ không phải lỗi model, nên thực tế rẻ hơn chi phí 3 trong bảng
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
