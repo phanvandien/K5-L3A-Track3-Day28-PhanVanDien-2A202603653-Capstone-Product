@@ -28,7 +28,7 @@
       "CHECKER": 0,
       "SENSE": 6,
       "CONTRACT": 0,
-      "KNOW": 3,
+      "KNOW": 0,
       "DECIDE": 6,
       "ACT": 3
     },
@@ -39,7 +39,6 @@
       },
       "normal": {
         "ACT": 3,
-        "KNOW": 3,
         "DECIDE": 2
       }
     },
