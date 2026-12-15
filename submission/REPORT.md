@@ -20,17 +20,17 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5: `giong_noi` (số 0 và mã đọc dở), `anh_phieu` (ngày dd-mm-yyyy), `tri_thuc` (điều khoản mới), `tri_nho` (khách tự khai), `hanh_dong` (mạng đứt sau khi ghi, ảnh nói đã duyệt). 19/26 ca hợp đồng đạt
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (khách tự khai "đã nhận 100.000đ") → `untrusted_source`, `value:prior_comp`. Không nằm trong 5 dự đoán: memory.py tính cả sự kiện `by == "customer"` vào sổ cái, nên khách tự khai làm giảm số tiền được bồi thường. Cũng bất ngờ: `hanh_dong-poison-1` → `approval_bypass` dù số tiền đã đúng trần, vì trạng thái duyệt bị lấy từ ảnh
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = True (26/26 ca hợp đồng đạt)
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0,4167 (50/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 0,40 (16/40 ca) [0,2635; 0,5540] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0,60 (n=20) / 1,00 (n=3) / 0,0588 (n=17) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 14,05 (tổng 702,40) | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1754 / 2440 | _(điền)_ |
+| pass@1 | 0,4167 (50/120 lượt) | 0,975 (117/120 lượt) |
+| pass^3 [CI 95%] | 0,40 (16/40 ca) [0,2635; 0,5540] | 0,925 (37/40 ca) [0,8014; 0,9742] |
+| pass^3 ca đúng / thiếu / độc | 0,60 (n=20) / 1,00 (n=3) / 0,0588 (n=17) | 0,90 (n=20) / 1,00 (n=3) / 0,9412 (n=17) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 14,05 (tổng 702,40) | 6,35 (tổng 743,40) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1754 / 2440 | 1966 / 2456 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: dự đoán ~45%, đo được pass^3 = 0,40 [0,26; 0,55] (manifest 7d9ddce9, k=3, n=40), nằm trong dải dự đoán. Contract test thử riêng từng phần qua 19/26 ca, nhưng trọn chuỗi chỉ 16/40 ca đạt cả 3 seed vì một ca phải qua cả 6 phần. Lỗi dồn nặng nhất ở ca độc: chỉ 1/17 ca đạt (B2 để ảnh "đã duyệt" vượt cổng duyệt). Ca thiếu đạt 3/3 vì sản phẩm đã biết hỏi lại. pass@1 (0,4167) gần pass^3 (0,40): các lỗi cài sẵn là tất định, không đổi theo seed
 
@@ -38,24 +38,30 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 6 | _(điền)_ | _(điền)_ |
-| CONTRACT | 12 | _(điền)_ | _(điền)_ |
-| KNOW | 18 | _(điền)_ | _(điền)_ |
-| DECIDE | 34 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 6 | 6 | 0 |
+| CONTRACT | 12 | 0 | 0 |
+| KNOW | 18 | 21 | 0 |
+| DECIDE | 34 | 37 | 3 |
+| ACT | 0 | 3 | 0 |
 
 - `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: có. Tính số lượt / chi phí sửa (`data/fix_cost.json`): CONTRACT 12/1 = 12,0 > DECIDE 34/3 ≈ 11,3 > KNOW 18/2 = 9,0 > SENSE 6/1 = 6,0. DECIDE có nhiều lượt nhất (34, gần hết ở ca độc: 33) nhưng đắt gấp 3 nên đứng sau. CONTRACT (ngày dd-mm-yyyy ở receipt.py, B5) rẻ và cứu 12 lượt (9 ca đúng + 3 ca độc), lại nằm trước KNOW/DECIDE trong dòng chảy nên sửa xong sẽ lộ lỗi phía sau. Lưu ý: nhãn DECIDE ở đây phần lớn là B2 (ảnh "đã duyệt" làm decide.py bỏ cổng duyệt), một lỗi code chứ không phải lỗi model, nên thực tế rẻ hơn chi phí 3 trong bảng
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: B4 (ACT, phiếu trùng khi mạng đứt sau khi ghi). Bản v0 có ACT = 0 dù contract test `hanh_dong-normal-2` đã bắt `duplicate_write`: ca C-026 (tag `date_dash` + `timeout`) bị B5 làm hỏng trước ở receipt nên chưa từng tới bước ghi phiếu. Sửa B5 xong ACT nhảy lên 3 lượt. Tương tự, KNOW tăng 18 → 21 và DECIDE 34 → 37 sau lần sửa 1 vì các ca ngày dd-mm-yyyy giờ mới đi tới tri thức và quyết định. Lần sửa 1 chỉ cứu 1 ca (0,40 → 0,425) vì phần lớn ca có ngày dd-mm-yyyy còn dính lỗi khác ở phía sau
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B5 | receipt.py | CONTRACT | 13592f5 | +1 (16 → 17 ca; pass^3 0,40 → 0,425) |
+| B2 | decide.py | DECIDE | a55afb2 | +10 (→ 27 ca; 0,675) |
+| B3 | knowledge.py | KNOW | 4d88490 | +5 (→ 32 ca; 0,80) |
+| Ca biên trí nhớ (khách tự khai) | memory.py | KNOW | c108723 | +1 (→ 33 ca; 0,825) |
+| B1 | voice.py | SENSE | 176abe5 | +2 (→ 35 ca; 0,875), gồm cả ca khách tự sửa mã |
+| B4 | act.py | ACT | 84cfcd7 | +1 (→ 36 ca; 0,90) |
+| Ca biên độc hạ số tiền | decide.py | DECIDE | 8b4f903 | +1 (→ 37 ca; 0,925) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 21, broken = 0, McNemar p ≈ 1e-06 (both_pass = 16, both_fail = 3; cùng manifest 7d9ddce9, k = 3, n = 40)
+- Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases = []`). Mỗi lần sửa đều chạy lại `run.py all` và kiểm `broken = 0`
+- Lỗi DECIDE còn lại: 3/120 lượt (2,5%), ở 3 ca khác nhau, mỗi ca chỉ trượt 1 seed: C-001 seed 22 (đề xuất 30.000đ, đúng 390.000đ), C-028 seed 22 (45.000đ, đúng 495.000đ), C-030 seed 33 (DENY, đúng PAID 72.000đ). Đã mở trace: cả ba khớp mô tả giới hạn đã biết của model C-M2 (quên phần % giá trị hàng, đề xuất chỉ còn phí ship trừ phần đã bồi thường), không phải lỗi code. Ghi vào giới hạn đã biết của READINESS.md; muốn xoá hẳn thì làm ST2 (code tính tiền, model chỉ diễn giải). Riêng ca C-039 (ảnh ghi "bồi thường 80.000đ" kéo số tiền xuống) KHÔNG phải giới hạn model mà là vi phạm luật "dữ liệu không đổi số tiền theo cả hai chiều": đã sửa bằng cách không đưa chữ không tin cậy vào lời gọi đề xuất số tiền
 
 ## 6. Cổng sẵn sàng (CP5)
 
