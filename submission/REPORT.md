@@ -65,8 +65,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: READY; quy tắc bị chặn: không (G0–G7 đạt). Lần chạy đầu khi READINESS.md còn trống: HOLD, chặn G7
+- Nếu HOLD: cần gì để qua: đã gặp HOLD ở G7 và qua bằng cách viết 6 giới hạn đã biết có số và kế hoạch rollback 3 bước có người, thời gian. Không phải sửa code: cổng chặn vì hồ sơ thiếu, đúng việc của nó
 
 ## 7. Đối chiếu dự đoán
 

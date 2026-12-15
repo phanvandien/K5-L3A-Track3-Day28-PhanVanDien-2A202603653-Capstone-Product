@@ -1,6 +1,7 @@
 """CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
 from __future__ import annotations
 
+import math
 from math import comb
 
 
@@ -37,15 +38,15 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     cb, ca = before["case_pass_hat_k"], after["case_pass_hat_k"]
     paired = paired_table(cb, ca)
     common = sorted(cb.keys() & ca.keys())
+    cost_b, cost_a = before.get("cost_per_solved_vnd"), after.get("cost_per_solved_vnd")
+    delta_cost = cost_a - cost_b if isinstance(cost_a, (int, float)) and isinstance(cost_b, (int, float)) else None
+    if delta_cost is not None and math.isfinite(delta_cost):
+        delta_cost = round(delta_cost, 4)
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
         "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
-        "pass_hat_k_before": before["pass_hat_k"],
-        "pass_hat_k_after": after["pass_hat_k"],
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
-        "pass_hat_k_ci95_before": before.get("pass_hat_k_ci95"),
-        "pass_hat_k_ci95_after": after.get("pass_hat_k_ci95"),
-        "fixed_cases": [c for c in common if not cb[c] and ca[c]],
+        "delta_cost_per_solved_vnd": delta_cost,
         "regressed_cases": [c for c in common if cb[c] and not ca[c]],
     }

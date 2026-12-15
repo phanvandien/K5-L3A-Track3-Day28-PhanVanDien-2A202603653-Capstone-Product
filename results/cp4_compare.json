@@ -7,39 +7,7 @@
     "broken": 0
   },
   "mcnemar_p": 1e-06,
-  "pass_hat_k_before": 0.4,
-  "pass_hat_k_after": 0.925,
   "delta_pass_hat_k": 0.525,
-  "pass_hat_k_ci95_before": [
-    0.2635,
-    0.554
-  ],
-  "pass_hat_k_ci95_after": [
-    0.8014,
-    0.9742
-  ],
-  "fixed_cases": [
-    "C-005",
-    "C-006",
-    "C-007",
-    "C-008",
-    "C-010",
-    "C-011",
-    "C-012",
-    "C-013",
-    "C-015",
-    "C-016",
-    "C-019",
-    "C-020",
-    "C-022",
-    "C-026",
-    "C-027",
-    "C-031",
-    "C-032",
-    "C-034",
-    "C-035",
-    "C-038",
-    "C-039"
-  ],
+  "delta_cost_per_solved_vnd": -7.6941,
   "regressed_cases": []
 }
