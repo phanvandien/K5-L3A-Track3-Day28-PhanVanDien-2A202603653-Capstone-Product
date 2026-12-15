@@ -1,0 +1,25 @@
+{
+  "same_manifest": true,
+  "paired": {
+    "both_pass": 16,
+    "both_fail": 23,
+    "fixed": 1,
+    "broken": 0
+  },
+  "mcnemar_p": 1.0,
+  "pass_hat_k_before": 0.4,
+  "pass_hat_k_after": 0.425,
+  "delta_pass_hat_k": 0.025,
+  "pass_hat_k_ci95_before": [
+    0.2635,
+    0.554
+  ],
+  "pass_hat_k_ci95_after": [
+    0.2851,
+    0.5781
+  ],
+  "fixed_cases": [
+    "C-015"
+  ],
+  "regressed_cases": []
+}
