@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: PVD05 (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): PVD05
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Phan Van Dien | 202603653 | P1 | Làm một mình, kiêm cả P1–P5: contracts, full_chain, compare, attribution, sửa product/, readiness, hồ sơ và demo |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |

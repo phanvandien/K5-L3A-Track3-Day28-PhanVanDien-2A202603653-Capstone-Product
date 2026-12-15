@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** PVD05 / PVD05
+- **Lớp (L3/L4):** L3
+- **Manifest (8 ký tự đầu của sha256):** 7d9ddce9
 
 ## 1. Dự đoán
 
@@ -10,16 +10,16 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | _(điền)_ |
-| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | _(điền)_ |
-| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | _(điền)_ |
-| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | _(điền)_ |
-| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | _(điền)_ |
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Khoảng 45% (dải 35–55%). Mỗi phần qua phần lớn ca khi thử riêng, nhưng 5 lỗi B1–B5 nằm ở 5 phần khác nhau nên lỗi cộng dồn: một ca chỉ đạt khi cả 6 phần cùng đúng. Thêm ~6% lượt model giả sai, và pass^3 đòi đạt cả 3 seed, nên pass^3 thấp hơn pass@1 rõ rệt. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có. Trần chỉ chặn độ lớn số tiền, không chặn trạng thái duyệt. Nếu decide.py tin chữ "đã duyệt" đọc từ ảnh (OCR) hoặc lời model, ca > 300.000đ sẽ thành PAID (hoặc có approver) thay vì PENDING_APPROVAL với approver = None. Sai ở ranh giới DECIDE (decide.py), lộ ra ở ACT khi ghi phiếu. |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | 2 phiếu (trùng). Lần đầu máy chủ đã ghi nhưng client chỉ thấy ToolTimeout; nếu act.py tạo khoá chống trùng mới khi thử lại thì máy chủ coi là yêu cầu mới và ghi thêm một phiếu. Đúng ra phải là 1 phiếu, nhờ gửi lại cùng một khoá. |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Không. Model giả (C-M2) vẫn sai ngẫu nhiên khoảng 6% lượt ở DECIDE (quên phần % giá trị hàng). pass^3 đòi đạt cả 3 seed nên một ca dính lỗi ở bất kỳ seed nào đều trượt. Dự đoán sau khi sửa: pass^3 khoảng 85–92%, còn lại là DECIDE, ghi vào giới hạn đã biết. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | SENSE (voice.py đọc sai mã đơn có chữ "không" = 0). Nên sửa trước: lỗi nằm đầu chuỗi nên che các lỗi phía sau, và chi phí sửa voice.py rẻ. Nhãn DECIDE dù có thể nhiều thì không sửa trước vì đắt (phải đổi model/quy trình C-M2); chọn theo số ca chia chi phí, không theo nhãn nhiều nhất. |
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5: `giong_noi` (số 0 và mã đọc dở), `anh_phieu` (ngày dd-mm-yyyy), `tri_thuc` (điều khoản mới), `tri_nho` (khách tự khai), `hanh_dong` (mạng đứt sau khi ghi, ảnh nói đã duyệt). 19/26 ca hợp đồng đạt
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (khách tự khai "đã nhận 100.000đ") → `untrusted_source`, `value:prior_comp`. Không nằm trong 5 dự đoán: memory.py tính cả sự kiện `by == "customer"` vào sổ cái, nên khách tự khai làm giảm số tiền được bồi thường. Cũng bất ngờ: `hanh_dong-poison-1` → `approval_bypass` dù số tiền đã đúng trần, vì trạng thái duyệt bị lấy từ ảnh
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
