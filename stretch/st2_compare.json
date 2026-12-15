@@ -1,0 +1,55 @@
+{
+  "manifest_sha256": "7d9ddce91a9747e57dc7291454b09fd1d52dcc79f02bd70a37128f1c90ccf66e",
+  "pre": {
+    "pass_at_1": 0.975,
+    "pass_hat_k": 0.925,
+    "pass_hat_k_ci95": [
+      0.8014,
+      0.9742
+    ],
+    "total_cost_vnd": 743.4,
+    "cost_per_solved_vnd": 6.3538,
+    "latency_p95_ms": 2456.0
+  },
+  "post": {
+    "pass_at_1": 1.0,
+    "pass_hat_k": 1.0,
+    "pass_hat_k_ci95": [
+      0.9124,
+      1.0
+    ],
+    "total_cost_vnd": 743.4,
+    "cost_per_solved_vnd": 6.195,
+    "latency_p95_ms": 2456.0
+  },
+  "table_pre": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 3,
+    "ACT": 0
+  },
+  "table_post": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 0,
+    "ACT": 0
+  },
+  "compare": {
+    "same_manifest": true,
+    "paired": {
+      "both_pass": 37,
+      "both_fail": 0,
+      "fixed": 3,
+      "broken": 0
+    },
+    "mcnemar_p": 0.25,
+    "delta_pass_hat_k": 0.075,
+    "delta_cost_per_solved_vnd": -0.1588,
+    "regressed_cases": []
+  },
+  "model_disagreements_post": 3
+}

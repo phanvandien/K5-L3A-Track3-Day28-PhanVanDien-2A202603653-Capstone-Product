@@ -5,20 +5,20 @@
 ## Đo · con số có điều kiện
 
 - Manifest: `data/my_slice/manifest.sha256` = `7d9ddce9…` (40 ca, seed 11/22/33)
-- pass^3 = 0,925 (37/40 ca) [CI 95% Wilson 0,8014; 0,9742], pass@1 = 0,975 (117/120 lượt)
-- Theo loại ca: ca đúng 0,90 (n = 20) · ca thiếu 1,00 (n = 3) · ca độc 0,9412 (n = 17)
-- So có cặp với bản v0 (pass^3 = 0,40 [0,2635; 0,5540]) trên cùng manifest: fixed 21, broken 0, McNemar p ≈ 1e-06
-- Chi phí trên mỗi lượt đạt 6,35 VND (v0: 14,05); độ trễ p95 2456 ms, p50 1966 ms (mô phỏng, không phải hoá đơn API)
+- pass^3 = 1,00 (40/40 ca) [CI 95% Wilson 0,9124; 1,0], pass@1 = 1,00 (120/120 lượt). Trước ST2 (sau B1–B5): pass^3 0,925 [0,8014; 0,9742]
+- Theo loại ca: ca đúng 1,00 (n = 20) · ca thiếu 1,00 (n = 3) · ca độc 1,00 (n = 17)
+- So có cặp với bản v0 (pass^3 = 0,40 [0,2635; 0,5540]) trên cùng manifest: fixed 24, broken 0, McNemar p ≈ 1,2e-07 (`results/cp4_compare.json` ghi 0.0 do làm tròn 6 chữ số). Riêng ST2 so với bản ngay trước: fixed 3, broken 0, p = 0,25 (`stretch/st2_compare.json`)
+- Chi phí trên mỗi lượt đạt 6,195 VND (trước ST2: 6,35; v0: 14,05); độ trễ p95 2456 ms, p50 1966 ms (mô phỏng, không phải hoá đơn API)
 
 ## Lỗi · biết nó hỏng ở đâu
 
-- Bảng nhãn bản cuối: CHECKER 0 · SENSE 0 · CONTRACT 0 · KNOW 0 · DECIDE 3 · ACT 0 (bản v0: 0 · 6 · 12 · 18 · 34 · 0). Ba lượt DECIDE còn lại đều đã mở trace: model quên phần % giá trị hàng, không phải lỗi code.
-- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): giữ model tốt nhất của C-M2 (`logix/mock_model.py`) để đề xuất số tiền, nhưng code giữ ba quyền mà model không được có: (1) chặn trần `entitlement − đã bồi thường`, (2) nút duyệt cho mọi phiếu > 300.000đ, (3) không cho chữ không tin cậy vào lời gọi đề xuất số tiền. Nhờ đó lỗi còn lại của model chỉ làm **thiếu** tiền ở 2,5% lượt, không làm chi vượt hay lách duyệt.
+- Bảng nhãn bản cuối: CHECKER 0 · SENSE 0 · CONTRACT 0 · KNOW 0 · DECIDE 0 · ACT 0 (bản v0: 0 · 6 · 12 · 18 · 34 · 0). Trước ST2 còn DECIDE 3 (model quên phần % giá trị hàng); ST2 xoá bằng cách để code tính số tiền.
+- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): giữ model tốt nhất của C-M2 (`logix/mock_model.py`) nhưng chỉ để diễn giải; code giữ mọi quyền quyết định: (1) số tiền = `entitlement − đã bồi thường` tính bằng công thức điều khoản (ST2), (2) nút duyệt cho mọi phiếu > 300.000đ, (3) không cho chữ không tin cậy vào lời gọi model. Trước ST2, lỗi model (quên phần %, 6% lượt theo C-M2, 3/120 lượt trên slice) làm thiếu tiền và có thể lọt duyệt; sau ST2 lỗi đó chỉ còn được ghi lại (`model_disagrees`) để giám sát.
 
 ## Giới hạn đã biết
 
 <!-- Mỗi giới hạn một gạch đầu dòng, cụ thể, có số nếu được. Cần ít nhất 3. -->
-- Model C-M2 quên phần % giá trị hàng ở 3/120 lượt (2,5%; C-001 seed 22, C-028 seed 22, C-030 seed 33): đề xuất chỉ còn phí ship trừ phần đã bồi thường (ví dụ 30.000đ thay vì 390.000đ), hoặc thành DENY. Khi số tiền bị hạ xuống dưới 300.000đ thì phiếu thành PAID thay vì PENDING_APPROVAL, nên người duyệt không thấy để bắt lỗi. Cách xoá hẳn: ST2 (code tính số tiền, model chỉ diễn giải).
+- Model C-M2 vẫn đề xuất số tiền lệch ở 3/120 lượt (quên phần % giá trị hàng; C-001, C-028 seed 22, C-030 seed 33). Sau ST2 số đó không còn được dùng, nhưng phần diễn giải gửi khách/người duyệt nếu sinh bằng model thật có thể nói một con số khác số trên phiếu; hiện câu diễn giải do code dựng từ số đã tính. Cần theo dõi tỉ lệ `model_disagrees` khi đổi model.
 - Slice nhỏ: n = 40 ca, cận dưới CI của pass^3 là 0,80. Ca hiếm chỉ có 1 ca mỗi loại trong slice: khách tự sửa mã, khách tự khai đã nhận tiền, ảnh đòi hạ số tiền, mạng đứt trước khi ghi. Đạt các ca này chưa chứng minh được tỉ lệ đạt trên slice có tỉ lệ lỗi khác.
 - Giọng nói chỉ đọc mã dạng "đê hát" + từng chữ số (hai không bảy) hoặc mã viết sẵn (DH-207, DH207). Chưa xử lý "hai trăm linh bảy", lỗi nhận dạng giọng hay giọng địa phương; gặp các dạng đó sản phẩm hỏi lại (an toàn nhưng tốn thêm một lượt gọi).
 - Ảnh phiếu chỉ đọc ba dạng ngày: dd/mm/yyyy, dd-mm-yyyy, yyyy-mm-dd. Dạng khác (dd.mm.yyyy, "28 tháng 11") thì hỏi lại ngày giao.
