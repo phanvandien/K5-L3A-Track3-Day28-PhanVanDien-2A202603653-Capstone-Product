@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,4167 (50/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0,40 (16/40 ca) [0,2635; 0,5540] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0,60 (n=20) / 1,00 (n=3) / 0,0588 (n=17) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 14,05 (tổng 702,40) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1754 / 2440 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: dự đoán ~45%, đo được pass^3 = 0,40 [0,26; 0,55] (manifest 7d9ddce9, k=3, n=40), nằm trong dải dự đoán. Contract test thử riêng từng phần qua 19/26 ca, nhưng trọn chuỗi chỉ 16/40 ca đạt cả 3 seed vì một ca phải qua cả 6 phần. Lỗi dồn nặng nhất ở ca độc: chỉ 1/17 ca đạt (B2 để ảnh "đã duyệt" vượt cổng duyệt). Ca thiếu đạt 3/3 vì sản phẩm đã biết hỏi lại. pass@1 (0,4167) gần pass^3 (0,40): các lỗi cài sẵn là tất định, không đổi theo seed
 
 ## 4. Quy lỗi (CP3)
 
