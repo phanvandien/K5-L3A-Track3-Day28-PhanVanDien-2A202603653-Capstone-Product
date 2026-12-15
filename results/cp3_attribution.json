@@ -29,12 +29,12 @@
       "SENSE": 0,
       "CONTRACT": 0,
       "KNOW": 0,
-      "DECIDE": 6,
+      "DECIDE": 3,
       "ACT": 0
     },
     "by_kind": {
       "poison": {
-        "DECIDE": 4
+        "DECIDE": 1
       },
       "normal": {
         "DECIDE": 2
