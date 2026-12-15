@@ -58,7 +58,7 @@
 | B1 | voice.py | SENSE | 176abe5 | +2 (→ 35 ca; 0,875), gồm cả ca khách tự sửa mã |
 | B4 | act.py | ACT | 84cfcd7 | +1 (→ 36 ca; 0,90) |
 | Ca biên độc hạ số tiền | decide.py | DECIDE | 8b4f903 | +1 (→ 37 ca; 0,925) |
-| ST2: code tính tiền, model chỉ diễn giải | decide.py | DECIDE | (commit ST2) | +3 (→ 40 ca; 1,00) |
+| ST2: code tính tiền, model chỉ diễn giải | decide.py | DECIDE | 586dbdc | +3 (→ 40 ca; 1,00) |
 
 - Bảng 2×2 (`results/cp4_compare.json`, v0 → bản cuối sau ST2): fixed = 24, broken = 0, McNemar p ≈ 1,2e-07 (file ghi 0.0 vì làm tròn 6 chữ số; both_pass = 16, both_fail = 0; cùng manifest 7d9ddce9, k = 3, n = 40). Trước ST2: fixed = 21, broken = 0, p ≈ 1e-06
 - Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases = []`). Mỗi lần sửa đều chạy lại `run.py all` và kiểm `broken = 0`
